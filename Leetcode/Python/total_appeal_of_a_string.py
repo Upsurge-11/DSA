@@ -1,0 +1,16 @@
+def main():
+  s = input()
+  print(appealSum(s))
+
+def appealSum(s: str) -> int:
+  last = [-1] * 26
+  n = len(s)
+  ans = 0
+  for i in range(n):
+    c = ord(s[i]) - ord('a')
+    ans += (i - last[c]) * (n - i)
+    last[c] = i
+  return ans
+
+if __name__ == '__main__':
+  main()
